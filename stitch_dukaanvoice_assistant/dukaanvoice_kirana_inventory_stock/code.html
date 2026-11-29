@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#dae2fd", "surface": "#f9f9ff", "outline": "#887364", "error-container": "#ffdad6", "tertiary": "#006948", "on-secondary": "#ffffff", "surface-tint": "#904d00", "on-background": "#111c2d", "on-error": "#ffffff", "surface-container-highest": "#d8e3fb", "on-surface": "#111c2d", "primary": "#8d4b00", "surface-bright": "#f9f9ff", "on-tertiary-fixed": "#002114", "on-primary-fixed": "#2f1500", "surface-dim": "#cfdaf2", "on-primary-fixed-variant": "#6e3900", "on-tertiary-container": "#f5fff7", "secondary": "#565e74", "secondary-container": "#dae2fd", "primary-container": "#b15f00", "on-secondary-container": "#5c647a", "inverse-on-surface": "#ecf1ff", "inverse-primary": "#ffb77d", "surface-container-low": "#f0f3ff", "on-primary": "#ffffff", "tertiary-container": "#00855d", "outline-variant": "dbc2b0", "on-primary-container": "#fffbff", "on-secondary-fixed-variant": "#3f465c", "on-tertiary": "#ffffff", "background": "#f9f9ff", "primary-fixed": "#ffdcc3", "tertiary-fixed-dim": "#68dba9", "on-surface-variant": "#554336", "surface-variant": "#d8e3fb", "on-tertiary-fixed-variant": "#005137", "on-secondary-fixed": "#131b2e", "surface-container-high": "#dee8ff", "secondary-fixed-dim": "#bec6e0", "primary-fixed-dim": "#ffb77d", "surface-container-lowest": "#ffffff", "surface-container": "#e7eeff", "tertiary-fixed": "#85f8c4", "inverse-surface": "#263143", "on-error-container": "#93000a", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-sm": "0.75rem", "space-md": "1rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-lg": "2rem", "space-xs": "0.25rem", "space-xl": "2.5rem", "margin-md": "1.5rem", "margin": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Noto Sans"], "amount-display": ["Plus Jakarta Sans"], "body-lg": ["Noto Sans"], "body-sm": ["Noto Sans"], "label-md": ["Noto Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Noto Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Noto Sans"], "headline-lg": ["Plus Jakarta Sans"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "amount-display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }], "headline-lg": ["30px", { "lineHeight": "38px", "fontWeight": "700" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><img alt="DukaanVoice Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrB7muI57Bc1gHiRveaTYdm_B36Q6K7zIYVUtK_dR65p_QhJhkKiOV6brBJ_fH-BzJIbK6L3hhoEmu0yiB7YCGfEn2MRJQTn2iGA1e9XJVwlChNvJonx38nWj9TNUa4MiL5wiMYiKAn8M4rhzNq0vD3IK2v-kDPVRbUooNCqvDvFrSPI-TGXhfm4Mt098tMrxRjh-vuZqF0V6-Gjeouij8VktPfAc6njEFrGmK35jOHfGg"/><div class="flex flex-col min-w-0 leading-tight"><span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Inventory</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Sharma General Store (शर्मा किराना स्टोर)</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button class="h-8 px-space-sm rounded-full bg-surface-container-high text-primary flex items-center gap-1 font-label-sm text-label-sm shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:bg-surface-container-highest transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[16px]">translate</span><span>हि/EN</span></button><div class="relative flex items-center justify-center p-0.5 rounded-full bg-primary-fixed/40"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWasfrSuviuCZ48cmYFhtaHsZxJsMITqg2U8fnLO5RgoJStpwd02diE37ueLxOxWCretDII9mHCmiCGSOvkL-S26cXn5XUdlyKO5knqivKus6IwwNCoAphKoSpDvkOU4GOUyJMm-3XBE3M7xJA7DBlQXyBsSzL02nZTvp5tP5zqKlvVI_DpBk6jhkOStQ0feubgpoasca7XcmdoCSypsPLGkCipfRc_lhtj_yKIiV8"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface px-gutter"><div class="flex flex-col w-full pb-8 space-y-space-md">
+<!-- Voice Prompt Assistant Header Banner -->
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary-fixed via-surface-container-high to-secondary-fixed p-space-md shadow-sm">
+<div class="flex items-start gap-space-sm relative z-10">
+<div class="flex-shrink-0 w-11 h-11 rounded-full bg-primary flex items-center justify-center text-on-primary shadow-md">
+<span class="material-symbols-outlined text-[24px]">graphic_eq</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center gap-1.5 mb-1">
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-primary/15 text-primary font-label-sm text-label-sm font-bold uppercase tracking-wider">
+            वॉयस असिस्टेंट सक्रिय
+          </span>
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">
+          बोलकर स्टॉक चेक या अपडेट करें
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+          जैसे बोलें: <span class="font-bold text-primary font-body-sm">"चावल के 10 पैकेट जोड़ दो"</span> या <span class="font-bold text-primary font-body-sm">"रिफाइंड तेल कितना बचा है?"</span>
+</p>
+</div>
+</div>
+<div class="mt-space-sm pt-space-xs flex items-center gap-space-xs overflow-x-auto no-scrollbar">
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="triggerVoiceInput('रिफाइंड तेल कितना बचा है?')" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">mic</span>
+<span>"तेल कितना है?"</span>
+</button>
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="triggerVoiceInput('आशीर्वाद आटा 5 बैग जोड़ो')" type="button">
+<span class="material-symbols-outlined text-primary text-[18px]">add_circle</span>
+<span>"+ आटा 5 बैग"</span>
+</button>
+<button class="flex-shrink-0 px-3 py-1.5 rounded-full bg-surface-container-lowest text-on-surface font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="triggerVoiceInput('कम स्टॉक वाला सामान दिखाओ')" type="button">
+<span class="material-symbols-outlined text-error text-[18px]">warning</span>
+<span>"कम माल लिस्ट"</span>
+</button>
+</div>
+</div>
+<!-- Quick Inventory Metrics Bento Cards -->
+<div class="grid grid-cols-3 gap-space-sm">
+<!-- Card 1: Total Items -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-secondary">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+<span class="font-label-sm text-label-sm text-secondary">कुल माल</span>
+</div>
+<div class="mt-2">
+<span class="font-amount-display text-amount-display text-on-surface font-extrabold leading-none">142</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant font-medium mt-0.5">उत्पाद (Items)</span>
+</div>
+</div>
+<!-- Card 2: Low Stock Warning -->
+<div class="bg-error-container rounded-xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-on-error-container">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="font-label-sm text-label-sm font-bold text-on-error-container">जल्द मंगाएं</span>
+</div>
+<div class="mt-2">
+<span class="font-amount-display text-amount-display text-on-error-container font-extrabold leading-none">03</span>
+<span class="block font-label-sm text-label-sm text-on-error-container font-bold mt-0.5">सामान कम हैं</span>
+</div>
+</div>
+<!-- Card 3: Stock Valuation -->
+<div class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-tertiary">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+<span class="font-label-sm text-label-sm text-secondary">स्टॉक मूल्य</span>
+</div>
+<div class="mt-2">
+<span class="font-headline-md text-headline-md text-tertiary font-extrabold leading-none">₹1.84L</span>
+<span class="block font-label-sm text-label-sm text-on-surface-variant font-medium mt-0.5">कुल लागत</span>
+</div>
+</div>
+</div>
+<!-- Live Audio Speech-To-Text Notification Ribbon (Recent Activity) -->
+<div class="rounded-xl bg-surface-container-low p-space-sm shadow-sm flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="w-8 h-8 rounded-full bg-tertiary-container flex items-center justify-center text-on-tertiary-container flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">done_all</span>
+</div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface font-bold truncate">
+          आखरी वॉयस एंट्री: बासमती चावल +10 पैकेट
+        </p>
+<p class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          आज सुबह 09:30 AM • आवाज से सफल दर्ज
+        </p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm text-tertiary font-bold bg-tertiary-fixed px-2 py-0.5 rounded-full flex-shrink-0">
+      सत्यापित
+    </span>
+</div>
+<!-- Search & Voice Dictation Bar -->
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-secondary text-[22px]">search</span>
+<input class="w-full h-12 pl-11 pr-24 rounded-xl bg-surface-container-lowest text-on-surface font-body-md text-body-md placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary shadow-sm" id="stockSearchInput" placeholder="सामान खोजें (उदा: फॉर्च्यून, आटा, मैगी)..." type="text"/>
+<div class="absolute right-1.5 flex items-center gap-1">
+<button class="h-9 px-3 rounded-lg bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1 active:scale-95 transition-transform" onclick="startMicDirectSearch()" type="button">
+<span class="material-symbols-outlined text-[18px]">mic</span>
+<span>बोलें</span>
+</button>
+</div>
+</div>
+<!-- Category Filter Pill Bar -->
+<div class="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+<button class="category-chip active flex-shrink-0 px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md font-bold shadow-sm" type="button">
+      सभी (All 142)
+    </button>
+<button class="category-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-highest transition-colors" type="button">
+      मसाले और तेल (28)
+    </button>
+<button class="category-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-highest transition-colors" type="button">
+      अनाज व आटा (34)
+    </button>
+<button class="category-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-highest transition-colors" type="button">
+      दालें (19)
+    </button>
+<button class="category-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-highest transition-colors" type="button">
+      बिस्कुट व स्नैक्स (42)
+    </button>
+<button class="category-chip flex-shrink-0 px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-medium hover:bg-surface-container-highest transition-colors" type="button">
+      दुकान सामग्री (19)
+    </button>
+</div>
+<!-- Inventory Items List Section Header -->
+<div class="flex items-center justify-between pt-1">
+<div class="flex items-center gap-2">
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-bold">स्टॉक सूची (Inventory List)</h2>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold animate-pulse">
+        3 कम माल
+      </span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-medium">कीमत / स्टॉक स्थिति</span>
+</div>
+<!-- Stock Item Cards List -->
+<div class="space-y-space-sm" id="stockListContainer">
+<!-- ITEM 1: Fortune Sunflower Oil (CRITICAL LOW STOCK) -->
+<div class="stock-item rounded-xl bg-surface-container-lowest p-space-md shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex items-start justify-between gap-space-sm pl-1">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary font-bold overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Yellow packaged 1 liter pouch of Fortune Sunlite refined sunflower oil standing on a grocery wooden shelf with high visual realism and soft warm market lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAD01bkD8-1UrQCFaZqHYQ5gPAEEawkWxnXcGPyTgzoDovahFN1eModkvgl17lDxU0n3GT6GUH-8tym5VxU2Ys4cGZsDUt0bIJ1pSjys7nrmqfl37Lsxb9XcSuGlEZNMVsuT5b0JD0raQ7eEOyL44Cn1eyAxuipvLnwWUfRjFF4L03WqzGkHDnUFA9v2nuZvs8IDxB3I8SpIG516-r-yEQYTejCzblS6ZsmN7XQTGE6"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">फॉर्च्यून सनलाइट तेल</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+<span>केवल 2 पैकेट बचे!</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Fortune Sunlite Sunflower Oil • 1 Litre</p>
+</div>
+</div>
+</div>
+<!-- Pricing & Stock Metrics -->
+<div class="mt-3.5 pt-3 grid grid-cols-3 gap-2 bg-surface-container-low rounded-lg p-2.5">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">खरीद मूल्य</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹118</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">बिक्री मूल्य (MRP)</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">₹135</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">मुनाफा / पीस</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">+₹17 (14%)</span>
+</div>
+</div>
+<!-- Quick Action Controls (Voice and One-Tap Reorder) -->
+<div class="mt-3 flex items-center justify-between gap-2">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" onclick="voiceAdjustStock('फॉर्च्यून तेल', 1)" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">mic</span>
+<span>आवाज से बदलें</span>
+</button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="quickAddUnit(this, 'Fortune Oil', 12)" type="button">
+<span class="material-symbols-outlined text-[20px]">add_box</span>
+<span>कार्टन जोड़ें (+12)</span>
+</button>
+<button class="h-11 px-3 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold flex items-center justify-center gap-1" onclick="openOrderModal('फॉर्च्यून सनलाइट तेल 1L', '20 पैकेट')" title="डिस्ट्रीब्यूटर को ऑर्डर भेजें" type="button">
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span>ऑर्डर</span>
+</button>
+</div>
+</div>
+<!-- ITEM 2: Aashirvaad Atta 10kg (LOW STOCK) -->
+<div class="stock-item rounded-xl bg-surface-container-lowest p-space-md shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-error"></div>
+<div class="flex items-start justify-between gap-space-sm pl-1">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary font-bold overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Traditional red-and-gold flour packaging sack of Aashirvaad Shudh Chakki Atta 10kg resting in an Indian dry grocery store environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJ7-RSmiyeTk9mNfy5Wfnc0sfjDWn_7AWo-uhUJIxys_YajNSOpGjUVxI0Zjo2v0vnsdwz19a21PzJm_MBMcwspLT2a8lBmetFEsjW2H7cS95dyYo64mw4oB0TNDEz2jlgtYKPo6RFzwLnY0teYuF0xbOgp3FPuVgEeoHS3CLKhadp5xYBCrman9P2Z2NL5icCQIaAigMkEH3pHCNsJFztPH8f-trMt6NAmrkD417z"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">आशीर्वाद चक्की आटा</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">priority_high</span>
+<span>अंतिम 1 बैग शेष</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Aashirvaad Shudh Chakki Atta • 10 Kg Bag</p>
+</div>
+</div>
+</div>
+<!-- Pricing & Stock Metrics -->
+<div class="mt-3.5 pt-3 grid grid-cols-3 gap-2 bg-surface-container-low rounded-lg p-2.5">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">खरीद मूल्य</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹360</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">बिक्री मूल्य (MRP)</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">₹410</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">मुनाफा / बैग</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">+₹50 (13.8%)</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-3 flex items-center justify-between gap-2">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" onclick="voiceAdjustStock('आशीर्वाद आटा', 1)" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">mic</span>
+<span>आवाज से बदलें</span>
+</button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="quickAddUnit(this, 'Aashirvaad Atta', 5)" type="button">
+<span class="material-symbols-outlined text-[20px]">add_box</span>
+<span>स्टॉक जोड़ें (+5)</span>
+</button>
+<button class="h-11 px-3 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md font-bold flex items-center justify-center gap-1" onclick="openOrderModal('आशीर्वाद चक्की आटा 10kg', '10 बैग')" type="button">
+<span class="material-symbols-outlined text-[20px]">call</span>
+<span>ऑर्डर</span>
+</button>
+</div>
+</div>
+<!-- ITEM 3: Tata Salt 1kg (LOW STOCK ALERT) -->
+<div class="stock-item rounded-xl bg-surface-container-lowest p-space-md shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-primary"></div>
+<div class="flex items-start justify-between gap-space-sm pl-1">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary font-bold overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Classic blue and white pouch of Tata Salt iodized table salt placed in a bright clean retail storefront setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDvi_4X9cboDZIAxR04WoSEInh923_KmrZS27_ZPyfEnbHzw_-L0UkwrJ9TCIZX4oePc6ARQ49mBtcP7uSi_dG2ZOtKD1d69dh2hf49Jo0t_BD79J7Gjt9ocm97YJg4ON41DrYyFl0KzKCnnuN1_PptnR1eCaj0rhk1z7iCo-Ds6JUbi-WZVwOxTRzfpNoL2gNSJJcmT8SN4nHKw9QcYGeqBBvpUfZGMZV0QTVd0Zb"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">टाटा नमक (देश का नमक)</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-sm text-label-sm font-bold">
+                4 पैकेट बचे
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tata Vacuum Evaporated Iodized Salt • 1 Kg</p>
+</div>
+</div>
+</div>
+<!-- Pricing & Stock Metrics -->
+<div class="mt-3.5 pt-3 grid grid-cols-3 gap-2 bg-surface-container-low rounded-lg p-2.5">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">खरीद मूल्य</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹22.50</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">बिक्री मूल्य (MRP)</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">₹28.00</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">मुनाफा / पैकेट</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">+₹5.50 (24%)</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-3 flex items-center justify-between gap-2">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" onclick="voiceAdjustStock('टाटा नमक', 1)" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">mic</span>
+<span>आवाज से बदलें</span>
+</button>
+<button class="flex-1 h-11 rounded-lg bg-primary text-on-primary font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 shadow-sm active:scale-95 transition-transform" onclick="quickAddUnit(this, 'Tata Salt', 25)" type="button">
+<span class="material-symbols-outlined text-[20px]">add_box</span>
+<span>बोरी जोड़ें (+25)</span>
+</button>
+</div>
+</div>
+<!-- ITEM 4: India Gate Basmati Rice 5kg (HEALTHY STOCK) -->
+<div class="stock-item rounded-xl bg-surface-container-lowest p-space-md shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary"></div>
+<div class="flex items-start justify-between gap-space-sm pl-1">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary font-bold overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Premium burgundy colored polybag of India Gate Feast Rozzana Basmati Rice 5kg sitting proudly in organized supermarket grocery display" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCC3mIdIScjtkJs_X8j4ds3umxSSm1qJHnDC5yU5rztLgyUVYSoSZlfwOxBnQZXRx0lTTr36XI3zBx0XKwcyfLxDf9U6DvQKOHzoYPQcUBi6GqJq9isDTBJRY5t3Hf7iXLWLNAJsHk7oEEF7xDZkxiMzp4MvrOF_AU-wEMqWUafdIxEzu2ubiek-biPEhhGKFFeO6XYZQmYPIK_qEuthJpHN5ck0ZrpR0NZJIoeinrs"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">इंडिया गेट बासमती चावल</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[13px]">check_circle</span>
+<span>पर्याप्त स्टॉक (18 बैग)</span>
+</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">India Gate Feast Rozzana Basmati • 5 Kg</p>
+</div>
+</div>
+</div>
+<!-- Pricing & Stock Metrics -->
+<div class="mt-3.5 pt-3 grid grid-cols-3 gap-2 bg-surface-container-low rounded-lg p-2.5">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">खरीद मूल्य</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹480</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">बिक्री मूल्य (MRP)</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">₹550</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">कुल स्टॉक वेल्यू</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹9,900</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-3 flex items-center justify-between gap-2">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" onclick="voiceAdjustStock('बासमती चावल', 18)" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">mic</span>
+<span>स्टॉक अपडेट</span>
+</button>
+<button class="h-11 px-4 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1" onclick="quickAddUnit(this, 'Basmati Rice', 5)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+5 बैग</span>
+</button>
+</div>
+</div>
+<!-- ITEM 5: Maggi 2-Minute Noodles 70g (HEALTHY STOCK) -->
+<div class="stock-item rounded-xl bg-surface-container-lowest p-space-md shadow-sm relative overflow-hidden transition-all duration-200">
+<div class="absolute left-0 top-0 bottom-0 w-1.5 bg-tertiary"></div>
+<div class="flex items-start justify-between gap-space-sm pl-1">
+<div class="flex items-start gap-3 min-w-0">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex-shrink-0 flex items-center justify-center text-primary font-bold overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="Iconic bright yellow Maggi 2-Minute Masala Noodles single serve packet stacked neatly on a local corner store retail shelf" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnCqWGR7_WnF5ExqkOFpa3Q5Kpd30txPz2ClApjCky0RsVmLqYLKAP01YmIQL9t082vQRFQl9d9j6otqoOmdOJKTiaR3D9KDNycZvMOLE1ppNBU0Y9GMytS5Vl3WnM6R9oZHq9lt4oNM4JvP5JJ9sByLS6a2Y-spFIkZ5Dr9bB-zkCtsnde-gkbPgMU6Z9A26tkjr_Eno12jVvs1q7RlH4Lk0LrH5piVbZoTOWKKxd"/>
+</div>
+<div class="min-w-0">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface truncate">मैगी मसाला नूडल्स</span>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold">
+                45 पैकेट उपलब्ध
+              </span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Nestlé Maggi 2-Minute Masala • 70g Packet</p>
+</div>
+</div>
+</div>
+<!-- Pricing & Stock Metrics -->
+<div class="mt-3.5 pt-3 grid grid-cols-3 gap-2 bg-surface-container-low rounded-lg p-2.5">
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">खरीद मूल्य</span>
+<span class="font-label-lg text-label-lg font-bold text-on-surface">₹11.80</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">बिक्री मूल्य (MRP)</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">₹14.00</span>
+</div>
+<div>
+<span class="block font-label-sm text-label-sm text-secondary">मुनाफा / पीस</span>
+<span class="font-label-lg text-label-lg font-bold text-tertiary">+₹2.20</span>
+</div>
+</div>
+<!-- Actions -->
+<div class="mt-3 flex items-center justify-between gap-2">
+<button class="flex-1 h-11 rounded-lg bg-surface-container text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1.5 active:scale-95 transition-transform" onclick="voiceAdjustStock('मैगी नूडल्स', 45)" type="button">
+<span class="material-symbols-outlined text-primary text-[20px]">mic</span>
+<span>स्टॉक अपडेट</span>
+</button>
+<button class="h-11 px-4 rounded-lg bg-surface-container-high text-on-surface font-label-md text-label-md font-bold flex items-center justify-center gap-1" onclick="quickAddUnit(this, 'Maggi Noodles', 24)" type="button">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>+24 (कार्टन)</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Wholesale Supplier One-Tap Quick Reorder Card -->
+<div class="rounded-xl bg-surface-container-lowest p-space-md shadow-sm">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed">
+<span class="material-symbols-outlined text-[18px]">local_shipping</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">होलसेल सप्लायर संपर्क</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">कम सामान एक क्लिक में व्हाट्सएप पर भेजें</p>
+</div>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-bold">
+        3 आइटम लिस्टेड
+      </span>
+</div>
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary text-[20px]">chat</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold">गुप्ता ट्रेडर्स (किराना थोक विक्रेता)</span>
+</div>
+<button class="h-9 px-3 rounded-lg bg-tertiary text-on-tertiary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm active:scale-95 transition-transform" onclick="sendWhatsappOrder()" type="button">
+<span>पर्चा भेजें</span>
+<span class="material-symbols-outlined text-[16px]">send</span>
+</button>
+</div>
+</div>
+<!-- Floating Active Voice Interaction Drawer / Confirmation Popup (Triggered dynamically) -->
+<div class="hidden fixed inset-x-0 bottom-20 z-50 px-gutter transition-all duration-300 transform translate-y-full" id="voiceActiveSheet">
+<div class="bg-inverse-surface text-inverse-on-surface rounded-2xl p-space-md shadow-2xl relative overflow-hidden">
+<!-- Animated sound wave indicator -->
+<div class="flex items-center justify-between pb-2">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-fixed-dim animate-ping"></div>
+<span class="font-label-md text-label-md font-bold text-inverse-primary" id="voiceStatusText">दुकान वॉइस सुन रहा है...</span>
+</div>
+<button class="text-inverse-on-surface opacity-80 hover:opacity-100" onclick="closeVoiceSheet()" type="button">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Live Transcribed Speech Visualization -->
+<div class="py-2">
+<p class="font-headline-sm text-headline-sm font-extrabold text-inverse-on-surface" id="voiceLiveTranscript">
+          "फॉर्च्यून तेल 12 पैकेट नए स्टॉक में जोड़ें"
+        </p>
+<p class="font-label-sm text-label-sm text-secondary-fixed mt-1">
+          पहचाना गया: <strong class="text-inverse-primary">Fortune Sunflower Oil 1L (+12 Quantity)</strong>
+</p>
+</div>
+<!-- Action Confirmation Buttons -->
+<div class="mt-3 pt-2 grid grid-cols-2 gap-2">
+<button class="h-11 rounded-xl bg-inverse-primary text-on-primary-fixed font-label-md text-label-md font-bold flex items-center justify-center gap-1 active:scale-95 transition-transform" onclick="confirmVoiceStockUpdate()" type="button">
+<span class="material-symbols-outlined text-[20px]">check</span>
+<span>स्टॉक में जोड़ें (Confirm)</span>
+</button>
+<button class="h-11 rounded-xl bg-surface-container-highest/20 text-inverse-on-surface font-label-md text-label-md font-medium active:scale-95 transition-transform" onclick="closeVoiceSheet()" type="button">
+          रद्द करें (Cancel)
+        </button>
+</div>
+</div>
+</div>
+<!-- Toast Notification element -->
+<div class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-inverse-surface text-inverse-on-surface px-4 py-2.5 rounded-full font-label-md text-label-md shadow-xl flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300" id="stockToast">
+<span class="material-symbols-outlined text-inverse-primary text-[18px]">verified</span>
+<span id="toastMessage">स्टॉक सफलतापूर्वक अपडेट हो गया!</span>
+</div>
+</div>
+<script>
+  function showToast(message) {
+    const toast = document.getElementById('stockToast');
+    const toastMessage = document.getElementById('toastMessage');
+    if (!toast || !toastMessage) return;
+    toastMessage.textContent = message;
+    toast.classList.remove('opacity-0', 'pointer-events-none');
+    toast.classList.add('opacity-100');
+    setTimeout(() => {
+      toast.classList.remove('opacity-100');
+      toast.classList.add('opacity-0', 'pointer-events-none');
+    }, 2400);
+  }
+
+  function triggerVoiceInput(commandText) {
+    const sheet = document.getElementById('voiceActiveSheet');
+    const transcript = document.getElementById('voiceLiveTranscript');
+    const statusText = document.getElementById('voiceStatusText');
+    if (!sheet || !transcript) return;
+    
+    transcript.textContent = `"${commandText}"`;
+    statusText.textContent = "आदेश समझ लिया गया (Voice Recognized)...";
+    sheet.classList.remove('hidden', 'translate-y-full');
+    sheet.classList.add('translate-y-0');
+  }
+
+  function startMicDirectSearch() {
+    triggerVoiceInput("दुकान में कुल कितना तेल बचा है?");
+  }
+
+  function voiceAdjustStock(itemName, currentVal) {
+    triggerVoiceInput(`${itemName} में 10 पैकेट नया माल जोड़ो`);
+  }
+
+  function closeVoiceSheet() {
+    const sheet = document.getElementById('voiceActiveSheet');
+    if (!sheet) return;
+    sheet.classList.add('translate-y-full');
+    setTimeout(() => sheet.classList.add('hidden'), 300);
+  }
+
+  function confirmVoiceStockUpdate() {
+    closeVoiceSheet();
+    showToast("स्टॉक में 12 पैकेट सफलतापूर्वक जुड़ गए!");
+  }
+
+  function quickAddUnit(btn, itemName, count) {
+    showToast(`${itemName}: +${count} नया स्टॉक दर्ज हुआ!`);
+    const ripple = document.createElement('span');
+    ripple.className = 'inline-block text-tertiary font-bold ml-1 text-xs animate-bounce';
+    ripple.textContent = '✓';
+    btn.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 1200);
+  }
+
+  function openOrderModal(itemName, qty) {
+    showToast(`सप्लायर को ${itemName} (${qty}) का मैसेज तैयार किया गया`);
+  }
+
+  function sendWhatsappOrder() {
+    showToast("कम स्टॉक वाले 3 सामानों का पर्चा तैयार! व्हाट्सएप खुल रहा है...");
+  }
+
+  // Filter chips selection toggle
+  document.querySelectorAll('.category-chip').forEach(chip => {
+    chip.addEventListener('click', function() {
+      document.querySelectorAll('.category-chip').forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'font-bold');
+        c.classList.add('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+      });
+      this.classList.remove('bg-surface-container-high', 'text-on-surface-variant', 'font-medium');
+      this.classList.add('bg-primary', 'text-on-primary', 'font-bold');
+    });
+  });
+
+  // Client-side quick filter
+  const searchInput = document.getElementById('stockSearchInput');
+  if (searchInput) {
+    searchInput.addEventListener('input', function(e) {
+      const val = e.target.value.toLowerCase().trim();
+      const items = document.querySelectorAll('.stock-item');
+      items.forEach(item => {
+        const text = item.innerText.toLowerCase();
+        if (text.includes(val)) {
+          item.style.display = 'block';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  }
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(17,28,45,0.06)]" data-active-classes="text-primary font-bold"><div class="relative flex items-center justify-around h-16 px-gutter-sm"><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">grid_view</span><span class="font-label-sm text-label-sm mt-0.5">डैशबोर्ड</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="udhaar-khata" href="#"><span class="material-symbols-outlined text-[24px]">menu_book</span><span class="font-label-sm text-label-sm mt-0.5">उधार</span></a><div class="relative -top-5 flex flex-col items-center"><a class="group relative flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_10px_25px_-4px_rgba(217,119,6,0.45)] hover:bg-primary-container transition-transform active:scale-95" data-path="voice-assistant" href="#"><div class="absolute -inset-1 rounded-full bg-primary/20 animate-ping opacity-75 pointer-events-none"></div><span class="material-symbols-outlined text-[28px]">mic</span></a><span class="font-label-sm text-label-sm font-bold text-primary mt-1">बोलें</span></div><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 transition-colors text-primary font-bold" data-path="inventory" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">स्टॉक</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">लेन-देन</span></a></div></nav></body></html>

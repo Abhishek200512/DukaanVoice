@@ -1,0 +1,17 @@
+services:
+  dukaanvoice:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: dukaanvoice-app
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./dukaanvoice.db
+      - ENVIRONMENT=production
+    volumes:
+      - dukaan_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  dukaan_data:

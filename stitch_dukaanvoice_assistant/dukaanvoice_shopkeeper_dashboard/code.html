@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_tab" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#dae2fd", "surface": "#f9f9ff", "outline": "#887364", "error-container": "#ffdad6", "tertiary": "#006948", "on-secondary": "#ffffff", "surface-tint": "#904d00", "on-background": "#111c2d", "on-error": "#ffffff", "surface-container-highest": "#d8e3fb", "on-surface": "#111c2d", "primary": "#8d4b00", "surface-bright": "#f9f9ff", "on-tertiary-fixed": "#002114", "on-primary-fixed": "#2f1500", "surface-dim": "#cfdaf2", "on-primary-fixed-variant": "#6e3900", "on-tertiary-container": "#f5fff7", "secondary": "#565e74", "secondary-container": "#dae2fd", "primary-container": "#b15f00", "on-secondary-container": "#5c647a", "inverse-on-surface": "#ecf1ff", "inverse-primary": "#ffb77d", "surface-container-low": "#f0f3ff", "on-primary": "#ffffff", "tertiary-container": "#00855d", "outline-variant": "dbc2b0", "on-primary-container": "#fffbff", "on-secondary-fixed-variant": "#3f465c", "on-tertiary": "#ffffff", "background": "#f9f9ff", "primary-fixed": "#ffdcc3", "tertiary-fixed-dim": "#68dba9", "on-surface-variant": "#554336", "surface-variant": "#d8e3fb", "on-tertiary-fixed-variant": "#005137", "on-secondary-fixed": "#131b2e", "surface-container-high": "#dee8ff", "secondary-fixed-dim": "#bec6e0", "primary-fixed-dim": "#ffb77d", "surface-container-lowest": "#ffffff", "surface-container": "#e7eeff", "tertiary-fixed": "#85f8c4", "inverse-surface": "#263143", "on-error-container": "#93000a", "error": "#ba1a1a" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter-sm": "0.75rem", "space-md": "1rem", "space-sm": "0.5rem", "gutter": "1rem", "margin-lg": "2rem", "space-xs": "0.25rem", "space-xl": "2.5rem", "margin-md": "1.5rem", "margin": "1rem" }, "fontFamily": { "headline-xl-mobile": ["Plus Jakarta Sans"], "label-lg": ["Noto Sans"], "amount-display": ["Plus Jakarta Sans"], "body-lg": ["Noto Sans"], "body-sm": ["Noto Sans"], "label-md": ["Noto Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "body-md": ["Noto Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Noto Sans"], "headline-lg": ["Plus Jakarta Sans"] }, "fontSize": { "headline-xl-mobile": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "800" }], "label-lg": ["15px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }], "amount-display": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "500" }], "body-sm": ["12px", { "lineHeight": "18px", "fontWeight": "500" }], "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "600" }], "headline-xl": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }], "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "700" }], "headline-md": ["20px", { "lineHeight": "28px", "fontWeight": "700" }], "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }], "headline-sm": ["18px", { "lineHeight": "26px", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.04em", "fontWeight": "700" }], "headline-lg": ["30px", { "lineHeight": "38px", "fontWeight": "700" }] } } } };</script><style>@layer base{html,body{width:100%;margin:0;padding:0;}body{overscroll-behavior-y:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style></head><body class="bg-surface text-on-surface flex flex-col min-h-screen selection:bg-primary-fixed"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0 flex-1"><img alt="DukaanVoice Logo" class="h-8 w-auto object-contain flex-shrink-0" src="https://lh3.googleusercontent.com/aida/ALJJyrB7muI57Bc1gHiRveaTYdm_B36Q6K7zIYVUtK_dR65p_QhJhkKiOV6brBJ_fH-BzJIbK6L3hhoEmu0yiB7YCGfEn2MRJQTn2iGA1e9XJVwlChNvJonx38nWj9TNUa4MiL5wiMYiKAn8M4rhzNq0vD3IK2v-kDPVRbUooNCqvDvFrSPI-TGXhfm4Mt098tMrxRjh-vuZqF0V6-Gjeouij8VktPfAc6njEFrGmK35jOHfGg"/><div class="flex flex-col min-w-0 leading-tight"><span class="font-headline-sm text-headline-sm text-on-surface font-bold truncate">Dashboard</span><span class="font-label-sm text-label-sm text-on-surface-variant truncate">Sharma General Store (शर्मा किराना स्टोर)</span></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button class="h-8 px-space-sm rounded-full bg-surface-container-high text-primary flex items-center gap-1 font-label-sm text-label-sm shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:bg-surface-container-highest transition-colors active:scale-95" type="button"><span class="material-symbols-outlined text-[16px]">translate</span><span>हि/EN</span></button><div class="relative flex items-center justify-center p-0.5 rounded-full bg-primary-fixed/40"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWasfrSuviuCZ48cmYFhtaHsZxJsMITqg2U8fnLO5RgoJStpwd02diE37ueLxOxWCretDII9mHCmiCGSOvkL-S26cXn5XUdlyKO5knqivKus6IwwNCoAphKoSpDvkOU4GOUyJMm-3XBE3M7xJA7DBlQXyBsSzL02nZTvp5tP5zqKlvVI_DpBk6jhkOStQ0feubgpoasca7XcmdoCSypsPLGkCipfRc_lhtj_yKIiV8"/></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface px-gutter"><div class="flex flex-col w-full gap-space-md">
+<!-- Warm Bilingual Shopkeeper Greeting & Status -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-primary-fixed text-primary">
+<span class="material-symbols-outlined text-[18px]">storefront</span>
+</span>
+<span class="font-label-sm text-label-sm text-tertiary bg-tertiary-fixed/30 px-space-xs py-0.5 rounded-full font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+          दुकान खुली है • Shop Open
+        </span>
+</div>
+<div class="flex items-center gap-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="material-symbols-outlined text-[16px]">calendar_today</span>
+<span>24 Oct, गुरुवार</span>
+</div>
+</div>
+<div class="flex flex-col mt-0.5">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">
+        नमस्ते शर्मा जी! 🙏
+      </h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        शुभ व्यापार! आज का हिसाब बोलकर आसानी से दर्ज करें।
+      </p>
+</div>
+</div>
+<!-- Hero: Tap-to-Speak "Bol-Ke-Likho" Interactive Voice Card -->
+<div class="w-full bg-gradient-to-br from-primary-container via-primary to-primary-container text-on-primary rounded-xl p-space-md shadow-md relative overflow-hidden flex flex-col gap-space-md">
+<!-- Subtle tactile counter pattern overlay -->
+<div class="absolute -right-6 -bottom-6 w-36 h-36 rounded-full bg-on-primary/10 pointer-events-none blur-xl"></div>
+<div class="absolute left-1/4 -top-8 w-24 h-24 rounded-full bg-primary-fixed/20 pointer-events-none blur-lg"></div>
+<div class="flex items-start justify-between relative z-10">
+<div class="flex flex-col max-w-[70%]">
+<span class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider font-bold">
+          वॉयस असिस्टेंट • Voice Assistant
+        </span>
+<p class="font-headline-sm text-headline-sm text-on-primary-container font-bold mt-0.5">
+          "बोलकर खाता लिखें"
+        </p>
+<div class="mt-1 flex items-center gap-1.5 text-primary-fixed">
+<span class="material-symbols-outlined text-[18px]">record_voice_over</span>
+<span class="font-body-sm text-body-sm italic">
+            "आज ₹500 की बिक्री हुई" या "रमेश का उधार ₹200"
+          </span>
+</div>
+</div>
+<!-- Interactive Waveform Indicator -->
+<div class="flex items-end gap-1 h-8 px-2 py-1 bg-on-primary/15 rounded-lg backdrop-blur-sm">
+<span class="w-1 bg-primary-fixed rounded-full h-3 animate-pulse"></span>
+<span class="w-1 bg-on-primary rounded-full h-6 animate-bounce"></span>
+<span class="w-1 bg-primary-fixed rounded-full h-8 animate-pulse"></span>
+<span class="w-1 bg-on-primary rounded-full h-4 animate-bounce"></span>
+<span class="w-1 bg-primary-fixed rounded-full h-2"></span>
+</div>
+</div>
+<!-- Active Dictation Simulation Trigger Button -->
+<div class="relative z-10 w-full flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-on-primary text-primary hover:bg-primary-fixed font-label-lg text-label-lg rounded-xl flex items-center justify-center gap-space-xs shadow-md transition-all active:scale-[0.98]" id="mainVoiceMicBtn" type="button">
+<span class="material-symbols-outlined text-[24px] text-primary">mic</span>
+<span class="font-bold">बोलकर दर्ज करें (Tap &amp; Speak)</span>
+</button>
+<button aria-label="Voice Help Tips" class="h-12 w-12 rounded-xl bg-on-primary/20 text-on-primary flex items-center justify-center hover:bg-on-primary/30 transition-colors" type="button">
+<span class="material-symbols-outlined text-[22px]">tips_and_updates</span>
+</button>
+</div>
+</div>
+<!-- Quick Voice Suggestion Pills Carousel -->
+<div class="w-full flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase">
+        तुरंत बोलें • Quick Voice Prompts
+      </span>
+<span class="font-label-sm text-label-sm text-primary flex items-center gap-0.5 cursor-pointer">
+        और देखें <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</span>
+</div>
+<div class="flex gap-space-xs overflow-x-auto pb-1 -mx-gutter px-gutter no-scrollbar">
+<button class="flex-shrink-0 px-space-sm py-2 rounded-xl bg-primary-fixed/30 text-on-primary-fixed hover:bg-primary-fixed/50 transition-colors font-label-md text-label-md flex items-center gap-1.5 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary">point_of_sale</span>
+<span>+ ₹500 बिक्री दर्ज करो</span>
+</button>
+<button class="flex-shrink-0 px-space-sm py-2 rounded-xl bg-error-container text-on-error-container hover:bg-error-container/80 transition-colors font-label-md text-label-md flex items-center gap-1.5 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-error">menu_book</span>
+<span>रमेश का ₹350 उधार लिखो</span>
+</button>
+<button class="flex-shrink-0 px-space-sm py-2 rounded-xl bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-colors font-label-md text-label-md flex items-center gap-1.5 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-secondary">payments</span>
+<span>चाय ₹30 खर्चा लिखो</span>
+</button>
+<button class="flex-shrink-0 px-space-sm py-2 rounded-xl bg-tertiary-fixed/40 text-on-tertiary-fixed hover:bg-tertiary-fixed transition-colors font-label-md text-label-md flex items-center gap-1.5 active:scale-95" type="button">
+<span class="material-symbols-outlined text-[18px] text-tertiary">inventory_2</span>
+<span>चीनी का स्टॉक बताओ</span>
+</button>
+</div>
+</div>
+<!-- Key Kirana Business Metrics 4-Card Grid -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-0.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-bold uppercase">
+        आज का बही-खाता • Today's Pulse
+      </span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[16px]">sync</span> रीयल-टाइम
+      </span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm w-full">
+<!-- Card 1: Today's Sales -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm min-h-[128px]">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">आज की बिक्री</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Today's Sales</span>
+</div>
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed/30 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">currency_rupee</span>
+</span>
+</div>
+<div class="flex flex-col mt-2">
+<span class="font-amount-display text-amount-display text-on-surface tracking-tight">₹14,850</span>
+<div class="flex items-center gap-1 mt-1 text-tertiary font-label-sm text-label-sm font-bold">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+12% कल से ज़्यादा</span>
+</div>
+</div>
+</div>
+<!-- Card 2: Today's Expenses -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm min-h-[128px]">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">आज का खर्च</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Daily Expense</span>
+</div>
+<span class="w-8 h-8 rounded-lg bg-surface-container-high text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+</span>
+</div>
+<div class="flex flex-col mt-2">
+<span class="font-amount-display text-amount-display text-on-surface tracking-tight">₹2,400</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant truncate">
+            ढुलाई, बिजली व नाश्ता
+          </span>
+</div>
+</div>
+<!-- Card 3: Est. Gross Profit -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm min-h-[128px]">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-surface-variant">शुद्ध मुनाफा (अनुमानित)</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Est. Gross Profit</span>
+</div>
+<span class="w-8 h-8 rounded-lg bg-primary-fixed/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">account_balance_wallet</span>
+</span>
+</div>
+<div class="flex flex-col mt-2">
+<span class="font-amount-display text-amount-display text-tertiary tracking-tight">₹3,620</span>
+<div class="flex items-center gap-1 mt-1 text-on-surface-variant font-label-sm text-label-sm">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-on-surface font-bold">24.3% मार्जिन</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Outstanding Udhaar -->
+<div class="bg-surface-container-lowest rounded-xl p-space-md flex flex-col justify-between shadow-sm min-h-[128px]">
+<div class="flex items-start justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-error font-bold">कुल बाक़ी उधार</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Udhaar Dues</span>
+</div>
+<span class="w-8 h-8 rounded-lg bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">assignment_late</span>
+</span>
+</div>
+<div class="flex flex-col mt-2">
+<span class="font-amount-display text-amount-display text-error tracking-tight">₹18,400</span>
+<div class="flex items-center gap-1 mt-1">
+<span class="px-1.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">
+              4 ग्राहक अतिदेय (Overdue)
+            </span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Low Stock Alert Warning Box with Voice Re-order CTA -->
+<div class="w-full bg-surface-container-low rounded-xl p-space-md shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-7 h-7 rounded-lg bg-error text-on-error flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[18px]">warning</span>
+</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface font-bold leading-tight">
+            3 सामान खत्म होने वाले हैं
+          </span>
+<span class="font-label-sm text-label-sm text-error font-semibold">
+            3 Items Low Stock • तुरंत ऑर्डर करें
+          </span>
+</div>
+</div>
+<button class="px-space-sm py-1.5 rounded-lg bg-primary text-on-primary font-label-sm text-label-sm font-bold flex items-center gap-1 shadow-sm active:scale-95" type="button">
+<span class="material-symbols-outlined text-[16px]">mic</span>
+<span>स्टॉक जोड़ें</span>
+</button>
+</div>
+<!-- Inventory Mini List -->
+<div class="grid grid-cols-1 gap-2 pt-1">
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-fixed/30 text-primary flex items-center justify-center font-bold text-label-md">
+            तेल
+          </span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">फॉर्च्यून सरसों तेल (1L पाउच)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fortune Kachi Ghani</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-error-container text-error font-label-sm text-label-sm font-bold">
+          सिर्फ 2 पैकेट बचे
+        </span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-fixed/30 text-primary flex items-center justify-center font-bold text-label-md">
+            आटा
+          </span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">आशीर्वाद आटा (10kg)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Aashirvaad Shudh Chakki</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-error-container text-error font-label-sm text-label-sm font-bold">
+          सिर्फ 1 बोरी बाकी
+        </span>
+</div>
+<div class="flex items-center justify-between p-2 rounded-lg bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-full bg-primary-fixed/30 text-primary flex items-center justify-center font-bold text-label-md">
+            नमक
+          </span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-bold">टाटा नमक (Tata Salt 1kg)</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Desh Ka Namak</span>
+</div>
+</div>
+<span class="px-2 py-1 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-bold">
+          4 पैकेट बचे
+        </span>
+</div>
+</div>
+</div>
+<!-- Recent Voice-Recorded Transactions Ledger Feed -->
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between px-0.5">
+<div class="flex items-center gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface font-bold uppercase tracking-wider">
+          हाल के लेन-देन • Recent Ledger Entries
+        </span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded-full text-label-sm bg-primary-fixed/40 text-primary font-bold">
+          वॉयस सिंक
+        </span>
+</div>
+<a class="font-label-sm text-label-sm text-primary font-bold hover:underline" href="#">
+        सभी देखें (All)
+      </a>
+</div>
+<!-- Transaction 1: Voice Sale -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-11 h-11 rounded-full bg-tertiary-fixed/30 text-tertiary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">shopping_cart</span>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px]">mic</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">नकद बिक्री (Cash Sale)</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed font-label-sm text-label-sm font-bold">जमा</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            चावल 5kg + चीनी 1kg • 11:20 AM (बोलकर दर्ज)
+          </span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">+ ₹500</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">सफल</span>
+</div>
+</div>
+<!-- Transaction 2: Voice Udhaar (Credit Given to Ramesh) -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-11 h-11 rounded-full bg-error-container text-error flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">person</span>
+<span class="absolute -bottom-0.5 -right-0.5 w-4 h-4 rounded-full bg-primary text-on-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[10px]">mic</span>
+</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">रमेश कुमार (Ramesh)</span>
+<span class="px-1.5 py-0.2 rounded bg-error-container text-on-error-container font-label-sm text-label-sm font-bold">उधार</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            फॉर्च्यून तेल 1L + साबुन • 10:45 AM
+          </span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-error font-bold">- ₹350</span>
+<button class="mt-1 px-2 py-0.5 rounded bg-tertiary-fixed/30 text-tertiary hover:bg-tertiary-fixed font-label-sm text-label-sm font-bold flex items-center gap-1 transition-colors" type="button">
+<span class="material-symbols-outlined text-[12px]">send</span> याद दिलाएं
+        </button>
+</div>
+</div>
+<!-- Transaction 3: Udhaar Settlement Received -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">price_check</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">सुरेश पटेल (Suresh)</span>
+<span class="px-1.5 py-0.2 rounded bg-tertiary-fixed/40 text-on-tertiary-fixed font-label-sm text-label-sm font-bold">खाता चुकता</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            पुराना बकाया UPI से प्राप्त • 09:15 AM
+          </span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-tertiary font-bold">+ ₹800</span>
+<span class="font-label-sm text-label-sm text-tertiary font-bold">समाधान हुआ</span>
+</div>
+</div>
+<!-- Transaction 4: Daily Expense -->
+<div class="w-full bg-surface-container-lowest rounded-xl p-space-md shadow-sm flex items-center justify-between">
+<div class="flex items-center gap-space-sm min-w-0">
+<div class="relative w-11 h-11 rounded-full bg-surface-container-high text-secondary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[24px]">local_cafe</span>
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-label-lg text-label-lg text-on-surface font-bold truncate">दुकान खर्च (Shop Expense)</span>
+<span class="px-1.5 py-0.2 rounded bg-surface-container-highest text-on-surface-variant font-label-sm text-label-sm font-bold">खर्च</span>
+</div>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">
+            चाय-नाश्ता व झाड़ू • 08:30 AM
+          </span>
+</div>
+</div>
+<div class="flex flex-col items-end flex-shrink-0 pl-2">
+<span class="font-headline-sm text-headline-sm text-on-surface-variant font-bold">- ₹150</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">दुकान खर्च</span>
+</div>
+</div>
+</div>
+<!-- Audio Feedback & Quick Tip Floating Pill -->
+<div class="w-full bg-primary-fixed/30 rounded-xl p-space-md flex items-center gap-space-sm">
+<span class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center flex-shrink-0">
+<span class="material-symbols-outlined text-[20px]">hearing</span>
+</span>
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-on-primary-fixed font-bold">
+        स्मार्ट किराना टिप • Smart Tip:
+      </span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">
+        शोर-शराबे में भी आप बेफिक्र बोलें — दुकानवॉयस आपकी बोली पहचान लेता है!
+      </span>
+</div>
+</div>
+</div>
+<!-- Interactive Voice Modal / Simulation Script -->
+<script>
+  (function initVoiceDashboard() {
+    const micBtn = document.getElementById('mainVoiceMicBtn');
+    if (!micBtn) return;
+    
+    let isListening = false;
+    micBtn.addEventListener('click', function() {
+      isListening = !isListening;
+      if (isListening) {
+        micBtn.innerHTML = `
+          <span class="w-3 h-3 rounded-full bg-error animate-ping"></span>
+          <span class="font-bold text-error">सुन रहे हैं... (Listening...)</span>
+        `;
+        micBtn.classList.remove('bg-on-primary', 'text-primary');
+        micBtn.classList.add('bg-error-container');
+        
+        setTimeout(() => {
+          if (isListening) {
+            micBtn.innerHTML = `
+              <span class="material-symbols-outlined text-[24px] text-tertiary">check_circle</span>
+              <span class="font-bold text-tertiary">₹500 दर्ज हो गया! (Recorded)</span>
+            `;
+            micBtn.classList.remove('bg-error-container');
+            micBtn.classList.add('bg-tertiary-fixed');
+            
+            setTimeout(() => {
+              micBtn.innerHTML = `
+                <span class="material-symbols-outlined text-[24px] text-primary">mic</span>
+                <span class="font-bold text-primary">बोलकर दर्ज करें (Tap & Speak)</span>
+              `;
+              micBtn.classList.remove('bg-tertiary-fixed');
+              micBtn.classList.add('bg-on-primary', 'text-primary');
+              isListening = false;
+            }, 1800);
+          }
+        }, 2200);
+      } else {
+        micBtn.innerHTML = `
+          <span class="material-symbols-outlined text-[24px] text-primary">mic</span>
+          <span class="font-bold text-primary">बोलकर दर्ज करें (Tap & Speak)</span>
+        `;
+        micBtn.classList.remove('bg-error-container', 'bg-tertiary-fixed');
+        micBtn.classList.add('bg-on-primary', 'text-primary');
+      }
+    });
+  })();
+</script></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(17,28,45,0.06)]" data-active-classes="text-primary font-bold"><div class="relative flex items-center justify-around h-16 px-gutter-sm"><a aria-current="page" class="flex flex-col items-center justify-center min-w-[56px] h-12 transition-colors text-primary font-bold" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[24px]">grid_view</span><span class="font-label-sm text-label-sm mt-0.5">डैशबोर्ड</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="udhaar-khata" href="#"><span class="material-symbols-outlined text-[24px]">menu_book</span><span class="font-label-sm text-label-sm mt-0.5">उधार</span></a><div class="relative -top-5 flex flex-col items-center"><a class="group relative flex items-center justify-center w-14 h-14 rounded-full bg-primary text-on-primary shadow-[0_10px_25px_-4px_rgba(217,119,6,0.45)] hover:bg-primary-container transition-transform active:scale-95" data-path="voice-assistant" href="#"><div class="absolute -inset-1 rounded-full bg-primary/20 animate-ping opacity-75 pointer-events-none"></div><span class="material-symbols-outlined text-[28px]">mic</span></a><span class="font-label-sm text-label-sm font-bold text-primary mt-1">बोलें</span></div><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="inventory" href="#"><span class="material-symbols-outlined text-[24px]">inventory_2</span><span class="font-label-sm text-label-sm mt-0.5">स्टॉक</span></a><a class="flex flex-col items-center justify-center min-w-[56px] h-12 text-on-surface-variant hover:text-primary transition-colors" data-path="history" href="#"><span class="material-symbols-outlined text-[24px]">receipt_long</span><span class="font-label-sm text-label-sm mt-0.5">लेन-देन</span></a></div></nav></body></html>
