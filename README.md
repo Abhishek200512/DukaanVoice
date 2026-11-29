@@ -1,157 +1,185 @@
 # DukaanVoice
-> **Your Shop. Your Voice. Your Language.**  
+
+> **Your Shop. Your Voice. Simplified.**  
 > *India Runs on Voice Hackathon – Round 2*
 
-DukaanVoice is a voice-first retail store financial ledger, inventory manager, and conversational business assistant designed specifically for retail store merchants and neighborhood shopkeepers.
+DukaanVoice is a voice-first retail store financial ledger, inventory manager, and conversational business assistant built for small retail and neighborhood shopkeepers.
 
-Built upon the official **Google Stitch UI Design System**, DukaanVoice preserves the warm, trusted aesthetics of traditional store ledger books while offering a cutting-edge, speech-driven operational suite in pure English.
-
----
-
-## 🌟 Key Highlights
-
-1. **Real Voice-First Interaction:**
-   - Powered by standard Web Speech APIs (`SpeechRecognition` / `webkitSpeechRecognition`) with zero mock/fake states.
-   - Text-to-Speech audio confirmations using `SpeechSynthesis` in English (`en-IN` / `en-US`).
-   - Acoustic ripples, live audio visualizer waveform bars, and confidence metrics.
-   - Manual keyboard fallback for instant corrections and typing.
-
-2. **Deterministic & Robust AI Intent Engine:**
-   - 100% reliable local NLP entity extractor requiring **no external API keys** to function.
-   - Understands natural English retail commands.
-   - Supported intents:
-     - `RECORD_SALE`: *"Record a sale of 500 rupees"* / *"500 cash sale"*
-     - `ADD_CUSTOMER_CREDIT`: *"Give 200 credit to Ramesh"* / *"Add 200 credit for Ramesh"*
-     - `RECORD_CUSTOMER_PAYMENT`: *"Sharma paid 300 rupees"* / *"Receive 300 from Ramesh"*
-     - `ADD_INVENTORY`: *"Add 10 packets of rice to inventory"* / *"Add 5 bags of flour"*
-     - `CHECK_INVENTORY`: *"Check stock of rice"* / *"How much oil is left?"*
-     - `RECORD_EXPENSE`: *"Record 30 rupees expense for tea"* / *"Record 850 expense for electricity bill"*
-     - `DAILY_SUMMARY`: *"Tell me today's business summary"* / *"Show today's accounts"*
-
-3. **Faithful Stitch UI Implementation:**
-   - Exact color tokens from `DESIGN.md`:
-     - Amber Primary (`#8D4B00` / `#D97706`) for mic triggers and brand signature.
-     - Deep Stamp Indigo (`#111C2D` / `#0F172A`) for navigation and typography.
-     - Emerald Green (`#006948` / `#059669`) for incoming revenue and settled payments.
-     - Red (`#BA1A1A` / `#EF4444`) for customer credit due and low-stock alerts.
-   - Typography: **Plus Jakarta Sans** for currency totals and headlines; **Noto Sans** for body text.
-   - 100% Responsive: Desktop master-detail POS views + Mobile 48px touch targets & floating mic dock.
-
-4. **Real Full-Stack Architecture:**
-   - **Frontend:** React 19 + TypeScript + Vite + Tailwind CSS v4 + Google Material Symbols.
-   - **Backend:** Python + FastAPI + SQLAlchemy + SQLite + Pydantic v2.
-   - **Persistence:** Real database models for Users, Products, Customers, Sales, SaleItems, Expenses, CreditTransactions, InventoryTransactions, and VoiceCommandHistory.
+Built upon the **Google Stitch UI Design System** (reference designs in `stitch_dukaanvoice_assistant/`), DukaanVoice pairs a familiar ledger layout with a speech-driven workflow. The current release is **English-only** across all UI views, voice command parsing, speech synthesis prompts, sample data, and automated tests.
 
 ---
 
-## 🚀 Quick Start Guide
+## Key Features
 
-### Option 1: Direct Local Execution (Recommended)
+1. **Voice-First Interaction & Manual Fallback:**
+   - Uses browser **Web Speech APIs** (`SpeechRecognition` / `webkitSpeechRecognition`) for voice input (`en-IN`) and `SpeechSynthesis` for spoken confirmations.
+   - Includes a live transcription box, waveform visualizer, confidence indicator, and a **manual text-input fallback** ("Edit Manually") so transactions can always be entered or corrected by keyboard.
+   - Enforces a **two-step confirmation flow** before any state-changing transaction (sales, credit, payments, expenses, or inventory updates) is written to the database.
+   - **Note on Speech vs. Local NLP:** Intent parsing (`backend/intent_engine.py`) runs locally using deterministic regex and entity extraction without requiring external LLM API keys. By contrast, `SpeechRecognition` and `SpeechSynthesis` depend on the user's browser and OS (for example, Chromium's Web Speech API may rely on browser/cloud speech services and requires microphone permission).
+   - **Verification Status:** Physical microphone hardware input and audible speaker output have **not yet been verified** on live audio hardware; see [QA_REPORT.md](QA_REPORT.md) for details.
 
-#### Prerequisites
+2. **Supported Voice Intents (English):**
+   - `RECORD_SALE`: *"Record a sale of 500 rupees"* / *"500 cash sale"*
+   - `ADD_CUSTOMER_CREDIT`: *"Give 200 credit to Ramesh"* / *"Add 200 credit for Ramesh"*
+   - `RECORD_CUSTOMER_PAYMENT`: *"Ramesh paid 300 rupees"* / *"Receive 300 from Ramesh"*
+   - `ADD_INVENTORY`: *"Add 10 packets of rice to inventory"* / *"Add 5 bags of flour"*
+   - `CHECK_INVENTORY`: *"Check stock of rice"* / *"How much oil is left?"*
+   - `RECORD_EXPENSE`: *"Record 30 rupees expense for tea"* / *"Record 850 expense for electricity bill"*
+   - `DAILY_SUMMARY`: *"Tell me today's business summary"* / *"Show today's accounts"*
+
+3. **Stitch Design System & Responsive Layout:**
+   - Preserves the `DESIGN.md` palette: Amber Primary (`#8D4B00`), Deep Indigo navigation/typography (`#111C2D`), Emerald Green for payments/revenue (`#006948`), and Red for outstanding credit and low-stock alerts (`#BA1A1A`).
+   - Typography: **Plus Jakarta Sans** for headings/amounts and **Noto Sans** for body text.
+   - Responsive across desktop sidebar/header and mobile bottom navigation dock with a central microphone trigger.
+
+4. **Full-Stack Persistence:**
+   - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, and Google Material Symbols.
+   - **Backend:** Python, FastAPI, SQLAlchemy, SQLite, and Pydantic v2.
+   - **Database Models:** `User`, `Product`, `Customer`, `Sale`, `SaleItem`, `Expense`, `CreditTransaction`, `InventoryTransaction`, and `VoiceCommandHistory`.
+
+---
+
+## Quick Start Guide
+
+### Prerequisites
 - Python 3.10+
 - Node.js 18+
 
-#### 1. Backend Setup
+### 1. Install Python Dependencies
+
 ```bash
-# In the root project folder
 pip install -r requirements.txt
-
-# Start FastAPI backend
-python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
 ```
-The backend initializes SQLite and automatically seeds the realistic demo database (`dukaanvoice.db`) with Sharma General Store's live figures.
 
-#### 2. Frontend Build / Development
+### 2. Build the Frontend
+
+FastAPI serves the compiled frontend bundle from `frontend/dist` when present, so build the frontend first:
+
 ```bash
 cd frontend
 npm install
 npm run build
 ```
-The compiled single-page application is served directly by FastAPI on [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-For active frontend development with Vite HMR:
+### 3. Start the Backend Server
+
+From the repository root:
+
 ```bash
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+```
+
+On startup, the backend initializes SQLite (`dukaanvoice.db`) and seeds initial English sample data if the database is empty. Open [http://127.0.0.1:8000](http://127.0.0.1:8000) in your browser.
+
+### 4. Frontend Development Server (Optional)
+
+If you want Vite hot-reload during frontend development, run the Vite dev server in a separate terminal (with the backend running on port `8000`):
+
+```bash
+cd frontend
 npm run dev
 ```
-Open [http://localhost:5173](http://localhost:5173).
+
+Open the local URL printed by Vite (typically [http://localhost:5173](http://localhost:5173)).
 
 ---
 
-### Option 2: Docker & Docker Compose
+## Docker Support
+
+The repository includes a multi-stage `Dockerfile` (`node:22-alpine` for building `frontend/dist`, `python:3.12-slim` for running FastAPI) and a `docker-compose.yml` configuration exposing port `8000`.
 
 ```bash
-# Build and run the single-container full-stack application
 docker compose up --build
 ```
-Access the application at [http://localhost:8000](http://localhost:8000).
+
+> **Disclosure:** Docker build and container runtime execution have **not been verified** because the Docker CLI was not installed on the verification host.
 
 ---
 
-## 🧪 Automated Testing
+## Automated Testing
 
-Run the comprehensive backend test suite:
+Run the backend test suite from the repository root:
+
 ```bash
 python -m pytest backend/tests/test_api.py -v
 ```
-All 10 test suites verify:
-- API health and database integrity.
-- Real-time calculation of today's sales, expenses, and gross margin.
-- NLP intent extraction across all English retail commands.
-- End-to-end voice transaction execution with database persistence.
-- REST endpoint availability for customers, inventory, sales, expenses, history, and settings.
+
+`backend/tests/test_api.py` contains **10 automated tests** covering:
+- `GET /api/health` availability.
+- Real-time dashboard metrics aggregation (`GET /api/dashboard/metrics`).
+- English NLP intent parsing for sales, customer credit, customer payments, inventory additions, expenses, and daily summaries.
+- End-to-end voice transaction execution and database updates.
+- REST endpoint responses for customers, inventory, sales, expenses, daily summary, and settings.
 
 ---
 
-## 🎙️ Supported Voice Commands & Test Prompts
+## Supported Voice Commands
 
-| Workflow | Voice Command Prompt | Expected Action |
+| Workflow | Example English Prompt | Expected Action |
 |:---|:---|:---|
-| **Record Sale** | *"Record a sale of 500 rupees"* | Records ₹500 cash sale, increments revenue & invoice count |
-| **Customer Credit** | *"Give 200 credit to Ramesh"* | Adds ₹200 to customer balance, updates credit ledger |
-| **Customer Payment** | *"Ramesh paid 300 rupees"* | Deducts ₹300 from customer balance, updates collected metric |
-| **Add Inventory** | *"Add 10 packets of rice to inventory"* | Increments rice stock by 10, logs inventory transaction |
-| **Check Inventory** | *"Check stock of rice"* | Reports available stock level and price |
-| **Record Expense** | *"Record 30 rupees expense for tea"* | Logs ₹30 expense under Refreshments category |
-| **Daily Summary** | *"Tell me today's business summary"* | Generates spoken P&L summary with real-time totals |
+| **Record Sale** | *"Record a sale of 500 rupees"* | Records ₹500 cash sale after confirmation; updates revenue and receipt count |
+| **Customer Credit** | *"Give 200 credit to Ramesh"* | Adds ₹200 to customer balance after confirmation; updates credit ledger |
+| **Customer Payment** | *"Ramesh paid 300 rupees"* | Deducts ₹300 from customer balance after confirmation; updates collected total |
+| **Add Inventory** | *"Add 10 packets of rice to inventory"* | Increments rice stock by 10 after confirmation; logs inventory transaction |
+| **Check Inventory** | *"Check stock of rice"* | Reports available stock level and unit price |
+| **Record Expense** | *"Record 30 rupees expense for tea"* | Logs ₹30 expense under Refreshments after confirmation |
+| **Daily Summary** | *"Tell me today's business summary"* | Generates spoken and visual P&L summary from live database totals |
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
-```
-stitch_dukaanvoice_assistant/
+The application is organized into **7 main views** (`frontend/src/views/`) and **2 core UI components** (`frontend/src/components/`, including the Live Voice Assistant overlay `VoiceModal.tsx`):
+
+```text
+DukaanVoice/
 ├── backend/
-│   ├── __init__.py
-│   ├── main.py             # FastAPI entrypoint & router aggregation
-│   ├── database.py         # SQLAlchemy engine & SQLite session
-│   ├── models.py           # Database models (User, Customer, Product, Sale, Expense, etc.)
-│   ├── schemas.py          # Pydantic v2 validation models
-│   ├── crud.py             # Business logic & dynamic analytics calculations
-│   ├── intent_engine.py    # English NLP regex & entity parser
-│   ├── seed.py             # English seed catalog & initial transactions
-│   ├── routers/            # Modular FastAPI endpoints
-│   └── tests/              # Pytest automated test suite
+│   ├── main.py                      # FastAPI entrypoint, CORS, static SPA serving
+│   ├── database.py                  # SQLAlchemy engine & SQLite session
+│   ├── models.py                    # ORM models (User, Product, Customer, Sale, Expense, etc.)
+│   ├── schemas.py                   # Pydantic v2 request/response schemas
+│   ├── crud.py                      # Business logic & dynamic dashboard/P&L queries
+│   ├── intent_engine.py             # Local English regex/entity NLP engine
+│   ├── seed.py                      # Initial English sample store catalog & transactions
+│   ├── routers/                     # 8 REST API routers (customers, dashboard, expenses, history, inventory, sales, settings, voice)
+│   └── tests/
+│       └── test_api.py              # 10 automated FastAPI & intent engine tests
 ├── frontend/
-│   ├── src/
-│   │   ├── components/     # Navigation bar & VoiceModal assistant
-│   │   ├── views/          # 8 Core application views (Dashboard, Udhaar, Inventory, etc.)
-│   │   ├── services/       # Web Speech API wrapper & REST API client
-│   │   └── types.ts        # TypeScript data contracts
-│   ├── package.json
-│   └── vite.config.ts
-├── Dockerfile              # Production multi-stage Docker build
-├── docker-compose.yml      # Container orchestration
-├── requirements.txt        # Python dependencies
-├── README.md               # English project documentation
-├── QA_REPORT.md            # Comprehensive release-readiness verification report
-└── start.bat / start.sh    # One-click startup scripts
+│   ├── index.html                   # App shell & Google Fonts / Material Symbols
+│   ├── package.json                 # React 19, Vite, Tailwind CSS v4 config
+│   ├── vite.config.ts
+│   └── src/
+│       ├── App.tsx                  # Root state, keyboard shortcut, view router
+│       ├── types.ts                 # TypeScript interfaces
+│       ├── components/
+│       │   ├── Navigation.tsx       # Desktop sidebar/header & mobile bottom mic dock
+│       │   └── VoiceModal.tsx       # Live Voice Assistant modal & manual fallback
+│       ├── services/
+│       │   ├── api.ts               # Backend REST API client
+│       │   └── speech.ts            # Web SpeechRecognition & SpeechSynthesis wrapper
+│       └── views/                   # 7 main application views
+│           ├── DashboardView.tsx    # Store pulse KPIs, recent activity, low-stock alerts
+│           ├── UdhaarKhataView.tsx  # Customer credit ledger & WhatsApp reminder links
+│           ├── InventoryView.tsx    # Product catalog, stock adjustments, low-stock alerts
+│           ├── SalesView.tsx        # Sales invoices & manual bill entry
+│           ├── ExpensesView.tsx     # Store expense vouchers & category tracking
+│           ├── DailyHisaabView.tsx  # Daily P&L summary & audio playback trigger
+│           └── SettingsView.tsx     # Store profile, TTS toggle, demo data reset
+├── stitch_dukaanvoice_assistant/    # Original Google Stitch DESIGN.md, HTML, & screenshots
+├── Dockerfile                       # Multi-stage production container definition
+├── docker-compose.yml               # Container orchestration config
+├── requirements.txt                 # Python backend dependencies
+├── .env.example                     # Sample environment configuration (no secrets)
+├── .gitignore                       # Excludes .env, *.db, node_modules/, dist/, caches
+├── QA_REPORT.md                     # Pre-GitHub QA & verification report
+├── start.bat                        # Windows local startup script
+└── start.sh                         # Linux/macOS local startup script
 ```
 
 ---
 
-## 🔒 Security & Privacy
+## Configuration & Security Notes
 
-- **No Secrets Exposed**: Works completely offline/locally without requiring third-party API keys or cloud tokens.
-- **Database Safety**: Sensitive database files (`.db`) and build caches are properly excluded via `.gitignore`.
-- **Confirmation Protection**: All state-modifying voice actions require explicit confirmation before writing to the database.
+- **No Mandatory External API Keys:** Core intent parsing and database persistence run locally without external API keys.
+- **Repository Hygiene:** `.env`, `*.db`, `node_modules/`, `dist/`, and Python cache files are excluded via `.gitignore`; `.env.example` contains only safe default values.
+- **Confirmation Gate:** Voice-triggered database writes require explicit confirmation before execution.
