@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { speechService } from '../services/speech';
 import type { VoiceState } from '../services/speech';
 import { api } from '../services/api';
@@ -19,6 +19,7 @@ export const VoiceModal: React.FC<VoiceModalProps> = ({
 }) => {
   const [voiceState, setVoiceState] = useState<VoiceState>('idle');
   const [transcript, setTranscript] = useState<string>('');
+  const transcriptRef = useRef<string>('');
   const [isEditing, setIsEditing] = useState<boolean>(false);
   const [editText, setEditText] = useState<string>('');
   const [parsedResponse, setParsedResponse] = useState<VoiceResponse | null>(null);
@@ -26,16 +27,26 @@ export const VoiceModal: React.FC<VoiceModalProps> = ({
   const selectedLang = 'en-IN';
   const [, setIsSupported] = useState<boolean>(true);
 
+  const updateTranscript = (text: string) => {
+    transcriptRef.current = text;
+    setTranscript(text);
+    setEditText(text);
+  };
+
   useEffect(() => {
     setIsSupported(speechService.isSupported());
 
     speechService.setCallbacks({
       onStateChange: (state) => {
         setVoiceState(state);
+        if (state === 'listening') {
+          setStatusMessage('Listening... Please speak your command');
+        }
       },
       onTranscriptChange: (text, isFinal) => {
-        setTranscript(text);
+        updateTranscript(text);
         if (isFinal && text.trim()) {
+          speechService.stopListening();
           handleParseTranscript(text);
         }
       },
@@ -43,32 +54,43 @@ export const VoiceModal: React.FC<VoiceModalProps> = ({
         setStatusMessage(msg);
         setVoiceState('error');
       },
+      onListeningEnd: (receivedFinalResult, hadError) => {
+        if (!receivedFinalResult && !hadError) {
+          const latest = transcriptRef.current.trim();
+          if (latest) {
+            handleParseTranscript(latest);
+          } else {
+            setVoiceState('idle');
+            setStatusMessage('No speech captured. Tap the microphone to try again or edit manually.');
+          }
+        }
+      },
     });
 
     if (isOpen) {
       if (initialPrompt) {
-        setTranscript(initialPrompt);
+        updateTranscript(initialPrompt);
         handleParseTranscript(initialPrompt);
       } else {
         handleStartListening();
       }
     } else {
-      speechService.stopListening();
+      speechService.abortListening();
       speechService.stopSpeaking();
       resetState();
     }
 
     return () => {
-      speechService.stopListening();
+      speechService.abortListening();
       speechService.stopSpeaking();
+      speechService.clearCallbacks();
     };
   }, [isOpen, initialPrompt]);
 
   const resetState = () => {
     setVoiceState('idle');
-    setTranscript('');
+    updateTranscript('');
     setIsEditing(false);
-    setEditText('');
     setParsedResponse(null);
     setStatusMessage('');
   };
@@ -76,18 +98,18 @@ export const VoiceModal: React.FC<VoiceModalProps> = ({
   const handleStartListening = () => {
     resetState();
     speechService.setLanguage(selectedLang);
-    setVoiceState('listening');
-    setStatusMessage('Listening... Please speak your command');
+    setStatusMessage('Starting microphone & speech recognition...');
     speechService.startListening();
   };
 
   const handleStopListening = () => {
     speechService.stopListening();
-    if (transcript.trim()) {
-      handleParseTranscript(transcript);
+    const latest = transcriptRef.current.trim();
+    if (latest) {
+      handleParseTranscript(latest);
     } else {
       setVoiceState('idle');
-      setStatusMessage('');
+      setStatusMessage('Listening stopped. Tap the microphone to speak or edit manually.');
     }
   };
 
@@ -152,7 +174,7 @@ export const VoiceModal: React.FC<VoiceModalProps> = ({
   const handleManualSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!editText.trim()) return;
-    setTranscript(editText);
+    updateTranscript(editText);
     setIsEditing(false);
     handleParseTranscript(editText);
   };
@@ -305,7 +327,11 @@ export const VoiceModal: React.FC<VoiceModalProps> = ({
             ) : (
               <div className="p-3 bg-surface-container-low rounded-lg min-h-[52px] flex flex-col justify-center">
                 <p className="font-body-md text-on-surface font-medium leading-snug">
-                  {transcript ? `“${transcript}”` : 'Tap the microphone to speak, or use manual edit...'}
+                  {transcript
+                    ? `“${transcript}”`
+                    : voiceState === 'listening'
+                    ? 'Listening for your voice... speak clearly'
+                    : 'Tap the microphone to speak, or use manual edit...'}
                 </p>
               </div>
             )}

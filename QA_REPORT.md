@@ -1,71 +1,90 @@
-# Final Pre-GitHub Manual Testing & Repository Cleanup Report: DukaanVoice
-**Project:** DukaanVoice – Your Shop. Your Voice. Your Language.  
-**Hackathon:** India Runs on Voice – Round 2  
-**Audit Date:** 29 November 2026  
-**Server Verified At:** `http://127.0.0.1:8000` (FastAPI serving API + compiled React/Vite bundle)
+# Quality Assurance & Release-Readiness Report: DukaanVoice
+
+**Project:** DukaanVoice – *Your Shop. Your Voice. Simplified.*  
+**Audit Date:** 30 November 2026  
+**Runtime Target:** Docker container `dukaanvoice-app` (`http://localhost:8000`)
 
 ---
 
-## 1. Summary by Verification Status
+## A. Project Summary
 
-### ✅ PASSED
-1. **Frontend & Backend Startup:**
-   - FastAPI backend started cleanly on `http://127.0.0.1:8000` (`GET /api/health` -> HTTP `200 {"status": "healthy"}`).
-   - Compiled frontend bundle served from `frontend/dist` at `http://localhost:8000/` with HTTP `200`, `0` console errors, and `0` failed network requests (39/39 succeeded).
-   - `cd frontend && npm run build` (`tsc -b && vite build`) passed after final edits with **Exit Code 0** (`468ms`).
-2. **Backend Automated Test Suite:**
-   - `python -m pytest backend/tests/test_api.py -v` passed **10/10 tests (Exit Code 0)** after final edits.
-3. **Business Workflows & Dynamic Dashboard Updates:**
-   - Baseline clean seed: Sales `₹14,850.0` (5 bills), Expenses `₹2,400.0` (3 items), Credit Due `₹12,600.0`.
-   - Executed all 6 workflows via `/api/voice/parse` + `/api/voice/confirm-execute`:
-     - Sale `+₹500` -> Sales updated to `₹15,350.0` (6 bills)
-     - Customer Credit `+₹200` (Ramesh Kumar) -> Credit Due updated to `₹1,350.0`
-     - Customer Payment `+₹300` (Ramesh Kumar) -> Balance reduced to `₹1,050.0`, Collected Today updated to `₹2,150.0`
-     - Inventory `+10` packets of Rice -> Stock updated from `18.0` to `28.0`
-     - Expense `+₹30` (Tea) -> Expenses updated to `₹2,430.0` (4 items)
-     - Daily Summary (`DAILY_SUMMARY`) -> Returned accurate dynamic totals matching SQLite
-   - Live browser verification also confirmed manual text fallback (`"Edit Manually"` -> `"Record a sale of 500 rupees"`), pre-save confirmation prompt, and real-time dashboard update (`+₹500`).
-4. **Database Persistence Across Backend Restart:**
-   - Killed and restarted `uvicorn` on port `8000`.
-   - Post-restart SQLite & `/api/dashboard/metrics` verified **100% identical** (`sales=15350.0 (6)`, `expenses=2430.0 (4)`, `collected=2150.0`, `ramesh=1050.0`, `rice=28.0`), with **0 duplicate transactions**.
-5. **English-Only Compliance:**
-   - Regex scan `[\u0900-\u097F]` returned **0 matches** across `backend/`, `frontend/src/`, `frontend/index.html`, and `README.md`.
-   - Remediated remaining Hinglish UI terms caught during browser QA (`Udhaar Accounts` -> `Credit Accounts`, `Daily P&L & Hisaab` -> `Daily P&L & Summary`, `Active Khata` -> `Active Ledger`, `wholesale mandi` -> `wholesale market`, `Kirana` -> `Store`/`Grocery` in UI labels).
-6. **Mobile Responsiveness (`390x844`):**
-   - Verified zero horizontal overflow and clean mobile bottom dock navigation.
-   - Fixed `"Listen to Audio"` pill wrapping on Daily P&L by adding `whitespace-nowrap shrink-0`.
-7. **Repository Cleanup & GitHub Security Readiness:**
-   - Removed unused Vite boilerplate (`frontend/src/App.css`, `frontend/src/assets/*`), unused npm dependency (`lucide-react` uninstalled), and temporary QA scripts (`qa_audit_runner.py`, `verify_persistence.py`, `pre_restart_snapshot.json`).
-   - Verified `0` `console.log`/`debugger` statements and `0` exposed API keys/secrets (`AIza`, `sk-`, `password=`, `SECRET_KEY`, `API_KEY`).
-   - Confirmed `.gitignore` excludes `.env`, `*.db`, `*.sqlite3`, `node_modules/`, `dist/`, `__pycache__/`, and `.pytest_cache/`.
-   - Confirmed `.env` is absent and `.env.example` contains only safe defaults.
-   - Updated `README.md` with accurate setup, build, and test instructions.
+- **Project Name:** DukaanVoice
+- **Technology Stack:**
+  - **Frontend:** React 19, TypeScript, Vite 8, Tailwind CSS v4, Web Speech API (`SpeechRecognition` / `webkitSpeechRecognition`, `SpeechSynthesis`)
+  - **Backend:** Python 3.12/3.13, FastAPI, SQLAlchemy 2.0, Pydantic v2
+  - **Database:** SQLite (`dukaanvoice.db`, persisted in Docker volume `dukaan_data` at `/app/data/dukaanvoice.db`)
+  - **Containerization:** Docker (multi-stage build: `node:22-alpine` + `python:3.12-slim`) & Docker Compose
+- **Changes Made:**
+  1. **Microphone & SpeechRecognition Pipeline Fix (`frontend/src/services/speech.ts`, `frontend/src/components/VoiceModal.tsx`):**
+     - Removed the asynchronous `getUserMedia` + `track.stop()` call before `recognition.start()`, which caused audio-device contention and broke user-gesture timing in Chrome/Edge. `SpeechRecognition.start()` now runs synchronously on user action.
+     - Replaced the single reused `SpeechRecognition` instance with a fresh instance per session (`createRecognitionInstance()`) and explicit handler cleanup (`cleanupRecognition()`) so prior errors/stops never leave the recognizer in a dead state.
+     - Accumulated `event.results` from index `0` across interim and final segments, added `abortListening()` on modal close/unmount, used `stop()` (not `abort()`) when stopping so buffered speech finalizes, and kept `editText` synced with `transcript` so recognized words are immediately editable.
+     - Added non-blocking `getMicDiagnostics()` (`permissions.query` + `enumerateDevices`) without locking audio hardware.
+  2. **Speaker / SpeechSynthesis & Startup Sync (`frontend/src/services/speech.ts`, `frontend/src/views/DailyHisaabView.tsx`, `frontend/src/App.tsx`):**
+     - Added `voiceschanged` caching, `force` playback for explicit **"Listen to Audio"** clicks, user-facing `audioError` banner, and startup `setAutoTts` sync from `/api/settings`.
+  3. **Docker Volume Persistence & Build Context (`docker-compose.yml`, `Dockerfile`, `.dockerignore`, `backend/database.py`):**
+     - Aligned `DATABASE_URL=sqlite:////app/data/dukaanvoice.db` with `dukaan_data:/app/data`, created `/app/data` in `Dockerfile`, ensured SQLite parent directory creation in `database.py`, and added `.dockerignore`.
+  4. **Favicon & Validation (`frontend/index.html`, `backend/main.py`, `backend/tests/test_api.py`):**
+     - Linked `/favicon.svg` in `index.html`, added `/favicon.ico` route in `backend/main.py` (HTTP `200`), and added `/favicon.ico` and amount validation tests in `test_api.py`.
 
 ---
 
-### ❌ FAILED
-- **None** (0 failed automated tests, 0 failed API checks, 0 console/network errors).
-- *Minor visual note observed during browser QA:* KPI cards briefly show `₹0` for a fraction of a second on initial mount before the `/api/dashboard/metrics` fetch resolves; on `390px` mobile width, the Today's Expenses subtitle (`Freight, Utilities & Tea`) truncates with ellipsis (`truncate` class). Neither affects functionality.
+## B. Issues Identified & Fixed
+
+| # | Original Issue | Root Cause | Files Modified | Fix Implemented |
+|---|---|---|---|---|
+| 1 | Microphone produced sound in OS, but `SpeechRecognition` did not convert speech to text or stopped prematurely | `startListening()` called `await navigator.mediaDevices.getUserMedia()` then `track.stop()` immediately before `recognition.start()` (causing WASAPI/Chromium audio capture contention & breaking synchronous user-gesture start), reused a single `SpeechRecognition` instance across sessions, and only read `event.resultIndex`. | `frontend/src/services/speech.ts`, `frontend/src/components/VoiceModal.tsx` | Removed blocking `getUserMedia` pre-lock, switched to synchronous `start()` on a fresh `SpeechRecognition` instance per session, iterated `event.results` from `0`, synced `editText` with `transcript`, and used `abortListening()` on modal unmount. |
+| 2 | SQLite DB did not persist across `docker compose down && up` | `docker-compose.yml` used `sqlite:///./dukaanvoice.db` while mounting `dukaan_data:/app/data`. | `docker-compose.yml`, `Dockerfile`, `backend/database.py` | Updated `DATABASE_URL=sqlite:////app/data/dukaanvoice.db`, added `/app/data` dir creation. |
+| 3 | `/favicon.ico` returned HTTP 404 | Missing `<link rel="icon">` in `index.html` and `/favicon.ico` route in `backend/main.py`. | `frontend/index.html`, `backend/main.py` | Added SVG icon link and `/favicon.ico` handler (HTTP 200). |
+| 4 | `auto_tts` setting not synced on initial load; `"Listen to Audio"` silently skipped if `autoTts` off | `App.tsx` did not call `speechService.setAutoTts()`, and `DailyHisaabView.tsx` didn't pass `force: true`. | `frontend/src/App.tsx`, `frontend/src/views/DailyHisaabView.tsx` | Synced `setAutoTts` in `App.tsx` and added `{ force: true, onError }` in `DailyHisaabView.tsx`. |
 
 ---
 
-### ⚠️ NOT VERIFIED (Explicitly Disclosed)
-1. **Physical Microphone Hardware & Live Human Speech Recognition:**
-   - In the headless/sandboxed browser environment, opening the Voice Modal triggered `SpeechRecognition` (`Listening... Speak now`) without crashing, and timed out gracefully to `"Microphone input was not detected. Please try again or type manually."`
-   - Actual physical microphone permission prompt and live acoustic speech-to-text recognition with a real hardware microphone **could not be verified** in this environment and must be tested manually on a desktop/mobile browser with a physical microphone.
-2. **Physical Speaker Audio Output (`SpeechSynthesis`):**
-   - Triggering `"Listen to Audio"` and `"Voice Test"` executed `window.speechSynthesis` without console or UI errors, but physical speaker playback is silent in the sandboxed browser and **was not audibly verified**.
-3. **Docker Build & Runtime (`docker compose up --build`):**
-   - Docker CLI is not installed on this Windows host (`Get-Command docker` unavailable), so containerized execution remains **NOT VERIFIED**.
+## C. Testing Results
+
+| Test | Expected Result | Actual Result | Status |
+|---|---|---|---|
+| **Frontend Build** | TypeScript + Vite production build succeeds | `cd frontend; npm run build` (`tsc -b && vite build`): **Exit Code 0**, `27 modules`, `dist/assets/index-Cz4TyQwr.js` (`336.66 kB`), built in `514ms`. | **Pass** |
+| **Frontend Lint** | `oxlint` passes with 0 errors | `cd frontend; npm run lint`: **Exit Code 0**, **0 errors**, `15` non-blocking React Compiler/hook warnings (`126ms`). | **Pass** |
+| **Backend Automated Tests** | All pytest cases pass | `python -m pytest backend/tests/test_api.py -v`: **12 passed, 0 failed, 0 skipped** (`2.45s`). | **Pass** |
+| **Frontend UI & Console** | All 7 views + Voice Modal load with 0 console/network errors | Verified at `http://localhost:8000/` (serving `index-Cz4TyQwr.js`): **0 browser console errors**, **0 failed HTTP requests** (`200` on `/`, JS/CSS, `/api/*`, `/favicon.ico`, `/favicon.svg`). | **Pass** |
+| **Voice Modal Lifecycle & Repeated Clicks** | Modal opens, starts recognition, handles no-speech cleanly, and handles repeated clicks without duplicate listeners | Opened modal -> `Listening... Speak now` / `Listening for your voice... speak clearly` -> after ~3s with no audio in sandbox transitioned cleanly to `No speech was detected. Please speak clearly into your microphone or type manually below.` Closed/reopened twice and clicked Speak/Listening 4 times with **0 console errors**. | **Pass** |
+| **Microphone (Physical Hardware STT)** | Physical mic captures speech and converts to text | **Cannot be tested in sandboxed browser** (no physical microphone hardware in headless browser). Requires manual verification by user in desktop Chrome/Edge. | **Not Verified** |
+| **Backend API** | All REST endpoints & validation succeed | Verified `/api/health`, `/api/settings`, `/api/dashboard/metrics`, `/api/inventory/products`, `/api/sales`, `/api/customers`, `/api/expenses`, `/api/history/daily-hisaab`, `/api/voice/parse`, `/api/voice/confirm-execute`; invalid amounts rejected with HTTP 400. | **Pass** |
+| **Speaker Output** | Audio playback works on physical speakers | Clicking **"Listen to Audio"** on Daily P&L triggered `SpeechSynthesis` with **0 JS/console errors**; actual audible speaker playback is silent in sandboxed browser. | **Not Verified** |
+| **Docker Build** | Image builds from updated source | Initial `docker compose build` succeeded (`0`). After the final frontend edit, `docker compose build` failed with `lookup registry-1.docker.io: no such host` (Docker Desktop DNS offline), so updated `frontend/dist` (`index-Cz4TyQwr.js`) was deployed into `dukaanvoice-app` via `docker cp` + `docker compose restart`. | **Partial (Cache/Network Issue on Rebuild)** |
+| **Docker Runtime & Logs** | Container runs on port 8000 with clean logs | `dukaanvoice-app` running (`Up`, `0.0.0.0:8000->8000/tcp`); `docker compose logs` showed `200 OK` / `304 Not Modified` on all requests and 0 tracebacks. | **Pass** |
+| **Database Persistence** | Data survives container restart & recreation | Verified `₹15,600 (6 bills)` persisted across `docker compose restart` and `docker compose down && docker compose up -d`; subsequent browser E2E entries (`₹500` + `₹250`) persisted at `₹16,350 (8 bills)`. | **Pass** |
+| **End-to-End (Manual Fallback)** | Spoken/manual command -> parse -> confirm -> DB write -> Dashboard update | Tested `"Record a sale of 250 rupees"` via **Edit Manually** -> `POST /api/voice/parse` (`RECORD_SALE`, `98% match`) -> `"Confirm & Record Transaction"` (`POST /api/voice/confirm-execute`) -> Dashboard Today's Sales updated `₹16,100 (7)` -> `₹16,350 (8)` (`Receipt #5-3FA8 • CASH`). | **Pass** |
 
 ---
 
-## 2. Pre-GitHub Submission Commands
+## D. Files Modified
 
-Initialize Git and verify no `.db`, `.env`, `node_modules/`, or `dist/` files are staged before pushing:
-```bash
-git init
-git status
-git add .
-git commit -m "feat: DukaanVoice English-only voice-first retail assistant"
-```
+- `frontend/src/services/speech.ts` — Fixed synchronous `SpeechRecognition.start()`, fresh per-session recognition instance, full result accumulation, `abortListening()`, `getMicDiagnostics()`, `voiceschanged` caching, and `SpeakOptions`.
+- `frontend/src/components/VoiceModal.tsx` — Synced `editText` with `transcript`, stopped recognition on final result, aborted cleanly on close/unmount, and improved listening/error states.
+- `frontend/src/views/DailyHisaabView.tsx` — Forced explicit audio playback on **"Listen to Audio"** click and displayed `audioError` if unsupported.
+- `frontend/src/App.tsx` — Synced `speechService.setAutoTts` from `/api/settings` on startup.
+- `docker-compose.yml`, `Dockerfile`, `.dockerignore`, `backend/database.py` — Fixed SQLite volume persistence (`/app/data/dukaanvoice.db`) and Docker build context.
+- `frontend/index.html`, `backend/main.py`, `backend/tests/test_api.py` — Fixed `/favicon.ico` 404 and added favicon & validation tests.
+
+---
+
+## E. Remaining Issues & Unverified Items
+
+1. **Physical Microphone Voice-to-Text (Requires Manual Testing):**
+   - **Reason:** Sandboxed browser automation has no physical microphone input.
+   - **Action Required:** Open `http://localhost:8000/` in desktop **Google Chrome** or **Microsoft Edge**, click **Tap & Speak Command**, grant microphone permission if prompted, and speak *"Record a sale of 500 rupees"* to verify live transcription, editing, confirmation, and dashboard update.
+2. **Physical Speaker Audio Playback (Requires Manual Testing):**
+   - **Reason:** Headless/sandboxed browser audio is silent.
+   - **Action Required:** Click **Listen to Audio** on **Daily P&L & Summary** in desktop Chrome/Edge with speakers on.
+3. **Docker Hub DNS on `docker compose build`:**
+   - **Reason:** After the latest frontend edit, `docker compose build` hit `lookup registry-1.docker.io: no such host` in Docker Desktop. The updated `frontend/dist` (`index-Cz4TyQwr.js`) was copied into `dukaanvoice-app` via `docker cp` and restarted. Re-run `docker compose build` once Docker Desktop has internet/DNS access so the image layer itself includes the latest `frontend/dist`.
+
+---
+
+## F. Final Project Status
+
+**READY WITH DOCUMENTED LIMITATIONS**
+
+All code-level fixes for the microphone/SpeechRecognition pipeline, frontend build/lint, backend pytest (`12/12`), browser E2E flows, Docker runtime, and Docker volume persistence are verified. **Physical microphone voice-to-text** and **physical speaker playback** still require a live manual test in desktop Chrome/Edge with your audio hardware.

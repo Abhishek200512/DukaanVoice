@@ -10,6 +10,7 @@ import { ExpensesView } from './views/ExpensesView';
 import { DailyHisaabView } from './views/DailyHisaabView';
 import { SettingsView } from './views/SettingsView';
 import { api } from './services/api';
+import { speechService } from './services/speech';
 import type { DashboardMetrics, UserProfile } from './types';
 
 export const App: React.FC = () => {
@@ -35,6 +36,7 @@ export const App: React.FC = () => {
       const data = await api.getSettings();
       setProfile(data);
       if (data.language) setLanguage(data.language);
+      speechService.setAutoTts(data.auto_tts ?? true);
     } catch (err) {
       console.error('Failed to load profile:', err);
     }

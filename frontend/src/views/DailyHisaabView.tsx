@@ -16,6 +16,7 @@ export const DailyHisaabView: React.FC<DailyHisaabViewProps> = ({
 }) => {
   const [hisaab, setHisaab] = useState<DailyHisaabSummary | null>(null);
   const [isPlayingAudio, setIsPlayingAudio] = useState<boolean>(false);
+  const [audioError, setAudioError] = useState<string>('');
 
   useEffect(() => {
     loadHisaab();
@@ -32,17 +33,33 @@ export const DailyHisaabView: React.FC<DailyHisaabViewProps> = ({
 
   const handlePlayVoiceSummary = () => {
     if (!hisaab) return;
+    setAudioError('');
     if (isPlayingAudio) {
       speechService.stopSpeaking();
       setIsPlayingAudio(false);
     } else {
       setIsPlayingAudio(true);
-      speechService.speak(hisaab.spoken_summary, 'en-IN', () => {
+      const started = speechService.speak(
+        hisaab.spoken_summary,
+        'en-IN',
+        () => {
+          setIsPlayingAudio(false);
+        },
+        {
+          force: true,
+          onError: (msg) => {
+            setAudioError(msg);
+            setIsPlayingAudio(false);
+          },
+        }
+      );
+      if (!started) {
         setIsPlayingAudio(false);
-      });
+        return;
+      }
       setTimeout(() => {
         setIsPlayingAudio(false);
-      }, 8000);
+      }, 10000);
     }
   };
 
@@ -139,6 +156,11 @@ export const DailyHisaabView: React.FC<DailyHisaabViewProps> = ({
               <span className="text-tertiary font-bold">₹{profit.toLocaleString('en-IN')}</span> ({margin}% Gross Margin). Credit collected today is{' '}
               ₹{recovered.toLocaleString('en-IN')}, and {lowStock} products are running low in stock."
             </p>
+            {audioError && (
+              <div className="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-error-container text-on-error-container">
+                {audioError}
+              </div>
+            )}
 
             {/* Quick Glance Tags */}
             <div className="flex flex-wrap items-center gap-1.5 pt-1">

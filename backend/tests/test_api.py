@@ -122,3 +122,13 @@ def test_all_rest_endpoints():
     set_res = client.get("/api/settings")
     assert set_res.status_code == 200
     assert "shop_name" in set_res.json()
+
+def test_favicon_no_404():
+    fav_res = client.get("/favicon.ico")
+    assert fav_res.status_code in (200, 204)
+
+def test_input_validation_rejects_non_positive_amounts():
+    bad_sale = client.post("/api/sales", json={"total_amount": -50, "payment_mode": "CASH", "items": []})
+    assert bad_sale.status_code == 400
+    bad_exp = client.post("/api/expenses", json={"category": "Tea", "description": "Test", "amount": 0, "payment_mode": "CASH"})
+    assert bad_exp.status_code == 400

@@ -7,7 +7,7 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=sqlite:///./dukaanvoice.db
+      - DATABASE_URL=sqlite:////app/data/dukaanvoice.db
       - ENVIRONMENT=production
     volumes:
       - dukaan_data:/app/data
